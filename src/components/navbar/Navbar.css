@@ -1,0 +1,441 @@
+/* =========================
+   GLOBAL NAVBAR
+========================= */
+
+.navbar {
+  /* position: relative; */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 68px;
+  background: #fffefa;
+  border: 1px solid #deded8;
+  box-sizing: border-box;
+  font-family: "DM Mono", monospace;
+  position: sticky;
+  top:0;
+  z-index: 100;
+}
+
+/* Top header wrapper */
+
+.navbar-top {
+  display: contents;
+}
+
+/* =========================
+   BRAND
+========================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 80px;
+  height: 55px;
+  color: rgb(247, 247, 247);
+  text-decoration: none;
+  order: 1;
+}
+
+.brand svg {
+  background: #db7114;
+  border-radius: 50%;
+  padding: 2px;
+}
+
+/* =========================
+   MAIN NAVIGATION
+========================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  order: 2;
+  margin-left: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 26px;
+  color: #171717;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  transition: all 0.2s ease-in-out;
+  height: 100%;
+}
+
+.nav-item:hover {
+  background: #f2eef2;
+}
+
+.nav-item.active {
+  background: #f8d34f;
+}
+
+/* =========================
+   RIGHT SIDE
+========================= */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px;
+  margin-left: auto;
+  order: 3;
+}
+
+/* Social icons */
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid #deded8;
+  border-radius: 50%;
+  transition: all 0.2s ease-in-out;
+}
+
+.social-icon img {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+}
+
+.social-icon:hover {
+  transform: translateY(-3px);
+}
+
+.dribble {
+  background: #f8d34f;
+}
+
+.instagram {
+  background: #f34b91;
+}
+
+.linkedin {
+  background: #67e0b3;
+}
+
+.leetcode {
+  background: rgb(255, 176, 85);
+}
+
+.lucide-shadow {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+}
+
+/* Contact button */
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 22px;
+  border: 2px solid #171717;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: black;
+  transition: all 0.2s ease-in-out;
+}
+
+.contact-btn:hover {
+  background: #171717;
+  color: white;
+}
+
+/* =========================
+   MOBILE TOGGLE
+========================= */
+
+.menu-toogle {
+  display: none;
+}
+
+/* Mobile navigation hidden by default */
+
+.mobile-navigation {
+  display: none;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1050px) {
+  .nav-item {
+    padding: 0 12px;
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .social-links {
+    gap: 5px;
+  }
+
+  .social-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .contact-btn {
+    padding: 0 12px;
+  }
+}
+
+/* =========================
+   MOBILE NAVIGATION
+========================= */
+
+@media (max-width: 760px) {
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  /* Top header */
+
+  .navbar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 70px;
+    padding: 0 10px;
+    gap: 8px;
+
+    box-sizing: border-box;
+  }
+
+  /* Brand */
+
+  .brand {
+    width: 40px;
+    height: 55px;
+    order: 1;
+  }
+
+  /* Hide desktop navigation */
+
+  .nav-links {
+    display: none;
+  }
+
+  /* Social links and contact */
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    padding: 0;
+    gap: 8px;
+    order: 2;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 7px;
+  }
+
+  .social-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .social-icon img {
+    width: 19px;
+    height: 19px;
+  }
+
+  .contact-btn {
+    height: 46px;
+    padding: 0 20px;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  /* Hamburger / close button */
+
+  .menu-toogle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 52px;
+    flex-shrink: 0;
+
+    background: transparent;
+    border: 2px solid #171717;
+    cursor: pointer;
+
+    order: 3;
+  }
+
+  .menu-toogle img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  /* Expanded navigation */
+
+  .mobile-navigation {
+    display: flex;
+    flex-direction: column;
+    background-color: #fffefa;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+    max-height: 0;
+    border-bottom: 2px solid #171717;
+
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    padding: 5px;
+
+    transition:
+      max-height 0.4s ease,
+      opacity 0.3s ease,
+      visibility 0.3s ease;
+  }
+
+  .mobile-navigation.show {
+    max-height: 255px;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Mobile navigation links */
+
+  .mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    width: 100%;
+    min-height: 20px;
+    padding: 13px;
+
+    box-sizing: border-box;
+
+    color: #171717;
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    transition: background 0.2s ease;
+  }
+
+  .mobile-nav-item:hover {
+    background: #f2eef2;
+  }
+
+  .mobile-nav-item.active {
+    background: #f8d34f;
+  }
+
+  /* Bottom contact section */
+
+  .mobile-contact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 10px;
+    padding: 13px;
+
+    box-sizing: border-box;
+
+    background: #3157d5;
+    border: 2px solid #171717;
+
+    color: #171717;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE SCREENS
+========================= */
+
+@media (max-width: 400px) {
+  .navbar-top {
+    padding: 0 6px;
+    gap: 5px;
+  }
+
+  .brand {
+    width: 35px;
+  }
+
+  .social-links {
+    gap: 4px;
+  }
+
+  .social-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .social-icon img {
+    width: 17px;
+    height: 17px;
+  }
+
+  .contact-btn {
+    display: none;
+  }
+  .menu-toogle {
+    width: 40px;
+    height: 46px;
+  }
+}

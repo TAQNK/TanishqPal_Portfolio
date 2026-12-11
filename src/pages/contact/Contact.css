@@ -1,0 +1,124 @@
+.contact-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: 80vh;
+}
+
+.contact-section > p:first-of-type {
+  font-family: "Just Me Again Down Here", cursive;
+  font-size: 35px;
+}
+
+.message-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 17px 15px;
+
+  min-width: 300px;
+  max-width: 400px;
+  min-height: 250px;
+
+  margin: 10px;
+  background-color: #eddca8;
+}
+
+.message-box p {
+  font-size: 15px;
+  font-weight: 700;
+  font-family: "DM MONO";
+  text-transform: uppercase;
+}
+.message-box textarea {
+  height: 100px;
+  overflow-y: scroll;
+  padding: 5px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  background-color: #eddca8;
+  border: none;
+  margin-top: 10px;
+}
+.message-box textarea::-webkit-scrollbar {
+  display: none;
+}
+.message-box textarea:focus {
+  outline: none;
+}
+.message-box p:nth-of-type {
+  text-align: center;
+}
+.message-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.message-details input {
+  min-height: 30px;
+  padding: 5px;
+  border: none;
+  background-color: #eddca8;
+  border-bottom: 1px solid #171717;
+}
+.message-details input:focus {
+  outline: none;
+}
+.message-details button {
+  height: 30px;
+  font-size: 25px;
+  font-family: "Handjet";
+  text-transform: uppercase;
+  width: fit-content;
+  padding: 0px 5px;
+  text-align: center;
+}
+.animation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  width: 100%;
+  gap: 10px;
+}
+.retry-btn {
+  outline: 2px solid rgb(44, 41, 41);
+  border: none;
+  background-color: rgba(225, 5, 5, 0.864);
+  background-image: linear-gradient(green, green);
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 0%;
+
+  transition:
+    background-size 0.3s ease,
+    color 0.3s ease;
+  cursor: pointer;
+}
+.retry-btn:hover {
+  background-size: 100% 100%;
+  color: #ffffff;
+}
+.retry-btn:hover .lucid-cross{
+    color: white;
+}
+.email-gif {
+  object-fit: contain;
+  height: 50px;
+}
+
+.contact-foot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  font-size: 30px;
+  font-family: "Just Me Again Down Here";
+}
+.contact-email {
+  font-family: "DM MONO";
+  color: darkblue;
+  font-weight: 800;
+}

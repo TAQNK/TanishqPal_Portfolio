@@ -1,0 +1,25 @@
+* {
+  padding: 0px;
+  margin: 0px;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #F5F5F3;
+
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 20px,
+    #b6b3b3 22px
+  );
+
+  background-size: 100% 40px;
+}
+
+a {
+  text-decoration: none;
+}
+#root{
+  position: relative;
+}

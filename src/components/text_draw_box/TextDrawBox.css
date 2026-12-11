@@ -1,0 +1,21 @@
+.name{
+     position: relative;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   padding: 12px 28px;
+   margin-top: 30px;
+   
+}
+
+.brush-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brush-border path {
+  fill: none;
+  stroke-width: 1.5;
+}

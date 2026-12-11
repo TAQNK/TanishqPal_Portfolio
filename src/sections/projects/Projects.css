@@ -1,0 +1,6 @@
+
+
+.projects{
+    height: calc(100vh - 64px);
+    background-color: rgb(41, 246, 246);
+}
