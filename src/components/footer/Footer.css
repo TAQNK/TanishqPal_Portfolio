@@ -24,7 +24,7 @@
      font-weight: 600;
 }
 .footer-top-right{
-
+  
 }
 
 .footer-navbar{
@@ -56,4 +56,27 @@
 
 .footer-bottom{
      text-align: center;
+     padding: 20px 0px;
+}
+
+
+/* tablet view */
+@media (max-width: 1050px){
+     /* no changes */
+}
+
+/* mobile view */
+@media (max-width: 760px) {
+     .footer-top{
+          display: block;
+     }
+     .footer-top-right .footer-socials{
+          justify-content: flex-start;
+     }
+     
+}
+
+/* more smaller screens */
+@media (max-width: 400px) {
+
 }

@@ -1,0 +1,56 @@
+
+.inversion-box {
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+
+    background: rgb(255, 255, 255);
+    mix-blend-mode: difference;
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.15s ease;
+}
+
+.inversion-box.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Corner markers */
+.lens-corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #f1810a;
+}
+
+.top-left {
+    top: -8px;
+    left: -8px;
+}
+
+.top-right {
+    top: -8px;
+    right: -8px;
+}
+
+.bottom-left {
+    bottom: -8px;
+    left: -8px;
+}
+
+.bottom-right {
+    bottom: -8px;
+    right: -8px;
+}
+
+/* Never display on touch devices */
+@media (hover: none), (pointer: coarse) {
+    .inversion-box {
+        display: none !important;
+    }
+}

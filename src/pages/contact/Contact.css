@@ -117,6 +117,9 @@
   font-size: 30px;
   font-family: "Just Me Again Down Here";
 }
+.contact-foot p{
+  font-size: 20px;
+}
 .contact-email {
   font-family: "DM MONO";
   color: darkblue;

@@ -9,8 +9,8 @@ import Circle from "../../assests/circle.svg"
 import TextDrawBox from "../../components/text_draw_box/TextDrawBox";
 const Hero = ({setCurrentPage , user}) => {
   return (
-    <div className="hero">
-      <div className="hero-name">
+    <div className="hero" >
+      <div className="hero-name" data-inversion-area>
         <p>my name is </p>
         <div className="hero-random">
           <TextBlocks text={"Made things"} bgColor="#A4D9C1" />
