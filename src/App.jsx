@@ -16,14 +16,14 @@ const App = () => {
     skills : ["UI/UX" , "React.js" ,"Tailwind","TypeScript","Spring/SpringBoot","MCV","Spring Security","Spring JPA/Hibernae","Git/Github","React Native","GSAP" , "Node.js/Express.js","Spring AI","Microservices"]
   }
   return (
-    <>
+    <div>
     <Navbar 
     currentPage={currentPage}
     setCurrentPage={setCurrentPage}
     />
     {currentPage === "home" ? <Home 
     setCurrentPage={setCurrentPage} user={user}/> : <Contact userEmail={user.email}/>  }
-    </>
+    </div>
   )
 }
 

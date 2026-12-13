@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 
 import {
@@ -15,29 +16,14 @@ import linkedIn from "./../../assests/linkedIn.svg";
 import leetCode from "./../../assests/leetcode.svg";
 import airTicket from "./../../assests/airTicket.svg";
 import closeMenuBar from "./../../assests/close.svg";
+
 import "./Navbar.css";
 
 const navigationItems = [
-  {
-    label: "Home",
-    icon: Star,
-    href: "#home",
-  },
-  {
-    label: "About",
-    icon: UserRound,
-    href: "#about",
-  },
-  {
-    label: "Projects",
-    icon: LayoutGrid,
-    href: "#projects",
-  },
-  {
-    label: "Recents",
-    icon: Diamond,
-    href: "#recents",
-  },
+  { label: "Home", icon: Star, id: "home", href: "#home" },
+  { label: "About", icon: UserRound, id: "about", href: "#about" },
+  { label: "Projects", icon: LayoutGrid, id: "projects", href: "#projects" },
+  { label: "Recents", icon: Diamond, id: "activity", href: "#activity" },
 ];
 
 const socialLinks = [
@@ -49,7 +35,7 @@ const socialLinks = [
   {
     name: "linkedIn",
     icon: linkedIn,
-    href: "www.linkedin.com/in/tanishqpal",
+    href: "https://www.linkedin.com/in/tanishqpal/",
   },
   {
     name: "dribble",
@@ -63,16 +49,130 @@ const socialLinks = [
   },
 ];
 
-
-function Navbar({ currentPage , setCurrentPage}){
+function Navbar({ currentPage, setCurrentPage }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // contact handle
-  const handleContact =  (page) => {
-    setCurrentPage(page);
-    isMenuOpen?setIsMenuOpen(false):"";
-  }
+  const [activeSection, setActiveSection] = useState("home");
 
-  // Close menu when Escape is pressed
+  // 1. Track active sections while scrolling
+  useEffect(() => {
+    if (currentPage !== "Home") return;
+
+    const sections = navigationItems
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean);
+
+    if (!sections.length) return;
+
+    const activeSections = new Set();
+
+    let observer;
+
+    const createObserver = () => {
+      observer?.disconnect();
+      activeSections.clear();
+
+      const height = window.innerHeight;
+      const top = Math.round(height * 0.35);
+      const bottom = height - top - 2;
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              activeSections.add(entry.target.id);
+            } else {
+              activeSections.delete(entry.target.id);
+            }
+          });
+
+          const currentSection = [...activeSections]
+            .map((id) => sections.find((section) => section.id === id))
+            .filter(Boolean)
+            .sort(
+              (a, b) =>
+                a.getBoundingClientRect().top -
+                b.getBoundingClientRect().top
+            )[0];
+
+          if (currentSection) {
+            setActiveSection(currentSection.id);
+          } else if (window.scrollY <= 2) {
+            setActiveSection("home");
+          }
+        },
+        {
+          rootMargin: `-${top}px 0px -${bottom}px 0px`,
+          threshold: 0,
+        }
+      );
+
+      sections.forEach((section) => observer.observe(section));
+    };
+
+    createObserver();
+
+    window.addEventListener("resize", createObserver);
+
+    if (window.scrollY <= 2) {
+      setActiveSection("home");
+    }
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", createObserver);
+    };
+
+  }, [currentPage]);
+
+
+  // 2. Handle section navigation
+ const handleNavigation = (event, id) => {
+  event.preventDefault();
+
+  setActiveSection(id);
+  setIsMenuOpen(false);
+
+  // Unlock scrolling after closing mobile menu
+  document.body.style.overflow = "";
+
+  // Wait for menu state to update
+  requestAnimationFrame(() => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  });
+};
+
+
+  // 3. Handle Contact page navigation
+  const handleContact = (event) => {
+    event.preventDefault();
+
+    setCurrentPage("Contact");
+    setIsMenuOpen(false);
+  };
+
+
+  // 4. Return to Home
+  const handleHome = (event) => {
+    event.preventDefault();
+
+    setIsMenuOpen(false);
+
+    if (currentPage !== "Home") {
+      setCurrentPage("Home");
+    } else {
+      document.getElementById("home")?.scrollIntoView({
+        behavior: "smooth",
+      });
+    }
+
+    setActiveSection("home");
+  };
+
+
+  // 5. Close menu when Escape is pressed
   useEffect(() => {
     if (!isMenuOpen) return;
 
@@ -91,12 +191,15 @@ function Navbar({ currentPage , setCurrentPage}){
     };
   }, [isMenuOpen]);
 
-  const handleNavigation =()=>{
-    setCurrentPage("home");
-    closeMenu();
-  }
 
-  const closeMenu = () => setIsMenuOpen(false);
+  // Restore Home scroll position when returning from Contact
+  useEffect(() => {
+    if (currentPage === "Home") {
+      setActiveSection("home");
+      window.scrollTo(0, 0);
+    }
+  }, [currentPage]);
+
 
   return (
     <header className="navbar">
@@ -104,12 +207,11 @@ function Navbar({ currentPage , setCurrentPage}){
       {/* TOP HEADER */}
       <div className="navbar-top">
 
-        {/* Brand */}
-        <a href="#home" className="brand" onClick={closeMenu}>
+        <a href="#home" className="brand" onClick={handleHome}>
           <Smile size={30} />
         </a>
 
-        {/* Social links and contact */}
+        {/* SOCIAL LINKS AND CONTACT */}
         <div className="nav-actions">
 
           <div className="social-links">
@@ -127,41 +229,49 @@ function Navbar({ currentPage , setCurrentPage}){
             ))}
           </div>
 
-          <a className="contact-btn" href="#contact" onClick={handleContact}>
+          <a
+            className={`contact-btn ${
+              currentPage === "Contact" ? "active" : ""
+            }`}
+            href="#contact"
+            onClick={handleContact}
+          >
             <Heart size={19} fill="black" />
             <span>Contact</span>
           </a>
 
         </div>
 
-        {/* Mobile toggle */}
+        {/* MOBILE TOGGLE */}
         <button
           className="menu-toogle"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          onClick={() => setIsMenuOpen((previous) => !previous)}
           aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
         >
-          <img
-            src={isMenuOpen ? closeMenuBar : airTicket}
-            alt=""
-          />
+          <img src={isMenuOpen ? closeMenuBar : airTicket} alt="" />
         </button>
 
       </div>
 
+
       {/* DESKTOP NAVIGATION */}
       <nav className="nav-links" aria-label="Main Navigation">
 
-        {navigationItems.map((navitem, index) => {
+        {navigationItems.map((navitem) => {
           const Icon = navitem.icon;
+
+          const isActive =
+            activeSection === navitem.id;
 
           return (
             <a
-              key={navitem.label}
+              key={navitem.id}
               href={navitem.href}
-              className={`nav-item ${index === 0 ? "active" : ""}`}
-              onClick={handleNavigation}
+              className={`nav-item ${isActive ? "active" : ""}`}
+              aria-current={isActive ? "location" : undefined}
+              onClick={() => handleNavigation(navitem.id)}
             >
               <Icon
                 className="lucide-shadow"
@@ -178,6 +288,7 @@ function Navbar({ currentPage , setCurrentPage}){
 
       </nav>
 
+
       {/* MOBILE NAVIGATION */}
       <div
         className={`mobile-navigation ${isMenuOpen ? "show" : ""}`}
@@ -187,15 +298,20 @@ function Navbar({ currentPage , setCurrentPage}){
 
         <nav className="mobile-nav-links" aria-label="Mobile Navigation">
 
-          {navigationItems.map((navitem, index) => {
+          {navigationItems.map((navitem) => {
             const Icon = navitem.icon;
+
+            const isActive =
+              currentPage === "Home" &&
+              activeSection === navitem.id;
 
             return (
               <a
-                key={navitem.label}
+                key={navitem.id}
                 href={navitem.href}
-                className={`mobile-nav-item ${index === 0 ? "active" : ""}`}
-                onClick={handleNavigation}
+                className={`mobile-nav-item ${isActive ? "active" : ""}`}
+                aria-current={isActive ? "location" : undefined}
+                onClick={() => handleNavigation(navitem.id)}
               >
                 <Icon
                   size={23}
@@ -211,11 +327,13 @@ function Navbar({ currentPage , setCurrentPage}){
 
         </nav>
 
-        {/* Bottom contact */}
+        {/* MOBILE CONTACT */}
         <a
           href="#contact"
-          className="mobile-contact"
-          onClick={handleContact.bind(this ,"contact" )}
+          className={`mobile-contact ${
+            currentPage === "Contact" ? "active" : ""
+          }`}
+          onClick={handleContact}
         >
           <Heart size={18} fill="black" />
           <span>CONTACT</span>
@@ -225,7 +343,6 @@ function Navbar({ currentPage , setCurrentPage}){
 
     </header>
   );
-};
-
+}
 
 export default Navbar;

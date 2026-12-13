@@ -1,0 +1,291 @@
+
+/* Main container */
+
+.leetcode-container {
+    width: min(100%, 1150px);
+    margin-inline: auto;
+}
+
+/* Header */
+
+.leetcode-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.leetcode-header h1 {
+    font-family: "Handjet";
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.leetcode-header span {
+    font-family: "DM Mono";
+    font-size: 12px;
+}
+
+/* Main layout */
+
+.leetcode-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(250px, 0.85fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.leetcode-main-card,
+.leetcode-recent-card {
+    min-width: 0;
+    width: 100%;
+    padding: clamp(16px, 2.5vw, 28px);
+    background: #fffefa;
+    border: 2px solid #242424;
+    box-shadow: 7px 7px #242424;
+}
+
+/* Card headings */
+
+.leetcode-recent-header h2 {
+    font-family: "Handjet";
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* Statistics */
+
+.leetcode-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.leetcode-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 15px;
+    border: 1.5px solid #242424;
+    background: #fffefa;
+}
+
+.leetcode-stat > span {
+    font-family: "DM Mono";
+    font-size: 11px;
+}
+
+.leetcode-stat strong {
+    font-family: "Handjet";
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(197, 119, 17, 0.827);
+}
+
+.leetcode-stat small {
+    font-family: "DM Mono";
+    font-size: 10px;
+    color: #777;
+}
+
+/* Heatmap */
+
+.leetcode-calendar-scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    display: flex;
+    justify-content: center;
+}
+
+.leetcode-calendar {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    width: max-content;
+}
+
+.leetcode-weekdays {
+    display: grid;
+    grid-template-rows: repeat(7, 13px);
+    gap: 5px;
+    font-family: "DM Mono";
+    font-size: 9px;
+}
+
+.leetcode-weekdays span {
+    display: flex;
+    align-items: center;
+}
+
+.leetcode-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, 13px);
+    grid-auto-columns: 13px;
+    gap: 5px;
+}
+
+.leetcode-day {
+    width: 13px;
+    height: 13px;
+    border: 1px solid rgba(36, 36, 36, 0.06);
+    border-radius: 3px;
+    transition: transform 0.15s ease;
+}
+
+.leetcode-day:not(.empty):hover {
+    transform: scale(1.3);
+    outline: 1px solid #242424;
+}
+
+/* Recently solved */
+
+.leetcode-recent-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.leetcode-recent-header {
+    margin-bottom: 15px;
+}
+
+.leetcode-recent-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.leetcode-recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 0;
+    border-bottom: 1px dashed #c8c3b8;
+    color: #242424;
+    text-decoration: none;
+    transition: padding 0.2s ease;
+}
+
+.leetcode-recent-item:hover {
+    padding-left: 5px;
+}
+
+.leetcode-problem-info {
+    min-width: 0;
+}
+
+.leetcode-problem-info h3 {
+    font-family: "DM Mono";
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.leetcode-problem-info > span {
+    display: block;
+    margin-top: 5px;
+    font-family: "DM Mono";
+    font-size: 9px;
+    color: #858078;
+}
+
+.leetcode-problem-arrow {
+    flex-shrink: 0;
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.leetcode-recent-item:hover .leetcode-problem-arrow {
+    transform: translateX(5px);
+}
+
+/* Profile link */
+
+.leetcode-recent-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 20px;
+    font-family: "DM Mono";
+    font-size: 11px;
+    text-decoration: none;
+    color: #242424;
+}
+
+.leetcode-recent-footer:hover {
+    opacity: 0.6;
+}
+
+/* Loading and error */
+
+.leetcode-message {
+    padding: 20px 5px;
+    font-family: "DM Mono";
+    font-size: 12px;
+    color: #777;
+}
+
+.leetcode-error {
+    color: #b42318;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .leetcode-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .leetcode-recent-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 25px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+    .leetcode-layout {
+        gap: 18px;
+    }
+
+    .leetcode-stats {
+        gap: 8px;
+    }
+
+    .leetcode-stat {
+        padding: 12px 9px;
+    }
+  
+    .leetcode-stat > span {
+        font-size: 9px;
+    }
+
+    .leetcode-main-card,
+    .leetcode-recent-card {
+        padding: 16px;
+        
+    }
+
+    .leetcode-recent-list {
+        grid-template-columns: 1fr;
+    }
+
+    .leetcode-recent-header h2 {
+        font-size: 28px;
+    }
+}

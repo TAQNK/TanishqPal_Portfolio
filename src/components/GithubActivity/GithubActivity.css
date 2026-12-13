@@ -1,0 +1,26 @@
+
+.github-calendar-box {
+    width: fit-content;
+    overflow-x: auto;
+    padding: 25px;
+    background: #fffefa;
+    border: 2px solid #242424;
+    box-shadow: 7px 7px #242424;
+    scrollbar-width: thin;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.github-header{
+    display: flex;
+    align-items: center;
+    gap:20px;
+    justify-content: space-between;
+}
+.github-header h1{
+    font-size:clamp(35px, 7vw, 75px) !important;
+    font-family: "Handjet";
+    font-weight: 800;
+}
