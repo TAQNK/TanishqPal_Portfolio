@@ -1,5 +1,5 @@
 import GithubActivity from "../../components/GithubActivity/GithubActivity";
-import LeetCodeActivity from "../../components/leetCodeActivity/LeetCodeActivity";
+import LeetCodeActivity from "../../components/LeetCodeActivity/LeetCodeActivity";
 import { ArrowUpRight } from "lucide-react";
 import "./Activity.css";
 
