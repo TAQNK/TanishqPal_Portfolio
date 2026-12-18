@@ -3,11 +3,14 @@
    display: inline-flex;
    align-items: center;
    justify-content: center;
-   padding: 12px 28px;
+   padding: 15px 28px;
    margin-top: 30px;
    
 }
-
+.name h1{
+  font-size: 40px;
+  font-weight: 500;
+}
 .brush-border {
   position: absolute;
   inset: 0;

@@ -10,7 +10,7 @@ const MainSection = ({setCurrentPage , user}) => {
     <div id="mainSection">
       <Hero setCurrentPage={setCurrentPage} user={user}/>
       <About user={user}/>
-      <Projects/>
+      <Projects projects={user.projects}/>
       <Activity/>
       <Contact_Main setCurrentPage={setCurrentPage}/>
 

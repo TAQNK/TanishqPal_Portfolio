@@ -1,0 +1,27 @@
+.slider {
+    overflow: hidden;
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    
+}
+
+.slider-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 55s linear infinite;
+}
+
+.slide {
+   margin: 0px 20px;
+    padding: 20px;
+    font-size: 40px;
+    font-family: "HANDJET";
+    font-weight: 700;
+}
+
+@keyframes scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}

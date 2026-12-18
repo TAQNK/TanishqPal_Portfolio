@@ -1,0 +1,280 @@
+
+.projects-showcase {
+    width: 100%;
+    padding: 20px;
+}
+
+/* Navigation tabs */
+
+.project-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.project-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.project-tab {
+    flex: 1;
+    min-width: 180px;
+    padding: 25px 15px;
+    border: none;
+    background: var(--tab-color);
+    color: #171411;
+    font-family: "DM Mono", monospace;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: filter 0.2s ease;
+}
+
+.project-tab:hover,
+.project-tab.active {
+    filter: brightness(0.92);
+}
+
+/* Scroll container */
+
+.projects-scroll {
+    height: calc(100vh - 180px);
+    min-height: 550px;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+}
+
+.projects-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* Individual project */
+
+.project-card {
+    min-height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 40px;
+
+    padding: 50px 4%;
+    background: var(--project-color);
+    color: #171411;
+}
+
+/* Left content */
+
+.project-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    justify-content: center;
+}
+
+.project-date {
+    font-family: "DM Mono", monospace;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.project-date span {
+    margin-right: 8px;
+}
+
+.project-info h2 {
+    font-size: clamp(55px, 6vw, 90px);
+    margin: 20px 0;
+    line-height: 1;
+}
+
+.project-description {
+    font-size: 20px;
+    line-height: 1.7;
+    max-width: 500px;
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 35px;
+    padding-bottom: 7px;
+    border-bottom: 2px solid currentColor;
+
+    color: inherit;
+    text-decoration: none;
+    font-family: "DM Mono", monospace;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 35px;
+}
+
+.project-tags span {
+    background: #171411;
+    color: white;
+    padding: 12px 18px;
+    font-family: "DM Mono", monospace;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Right image */
+
+.project-image-wrapper {
+    position: relative;
+    padding: 15px;
+}
+
+.project-image-wrapper::before,
+.project-image-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 120px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.45);
+    z-index: 2;
+}
+
+.project-image-wrapper::before {
+    left: 0;
+    transform: rotate(-9deg);
+}
+
+.project-image-wrapper::after {
+    right: 0;
+    transform: rotate(9deg);
+}
+
+.project-image-frame {
+    width: 100%;
+    height: 480px;
+    border: 5px solid #171411;
+    overflow: hidden;
+    background: #fff;
+}
+
+.project-image-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* Tablet */
+
+@media (min-width: 640px) and (max-width: 1024px) {
+    .projects-scroll {
+        height: calc(100vh - 150px);
+        min-height: 500px;
+    }
+
+    .project-card {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        padding: 30px 20px;
+    }
+
+    .project-info h2 {
+        font-size: 55px;
+    }
+
+    .project-description {
+        font-size: 17px;
+    }
+
+    .project-image-frame {
+        height: 350px;
+    }
+
+    .project-tab {
+        min-width: 140px;
+        font-size: 12px;
+    }
+}
+
+/* Mobile: separate static cards */
+
+@media (max-width: 639px) {
+    .projects-showcase {
+        padding: 15px;
+    }
+
+    .project-tabs {
+        display: none;
+    }
+
+    .projects-scroll {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        scroll-snap-type: none;
+    }
+
+    .project-card {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding: 30px 20px;
+        margin-bottom: 25px;
+        scroll-snap-align: none;
+    }
+
+    .project-info {
+        height: auto;
+    }
+
+    .project-info h2 {
+        font-size: 52px;
+    }
+
+    .project-description {
+        font-size: 16px;
+    }
+
+    .project-tags {
+        margin-top: 25px;
+        padding-top: 0;
+    }
+
+    .project-image-wrapper {
+        padding: 10px 0;
+    }
+
+    .project-image-wrapper::before,
+    .project-image-wrapper::after {
+        width: 75px;
+        height: 22px;
+    }
+
+    .project-image-frame {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .project-tab {
+        transition: none;
+    }
+
+    .projects-scroll {
+        scroll-behavior: auto;
+    }
+}

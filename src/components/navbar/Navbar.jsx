@@ -123,7 +123,7 @@ function Navbar({ currentPage, setCurrentPage }) {
     };
 
   }, [currentPage]);
-
+  const [pendingSection , setPendingSection] = useState(null);
 
   // 2. Handle section navigation
  const handleNavigation = (event, id) => {
@@ -136,6 +136,11 @@ function Navbar({ currentPage, setCurrentPage }) {
   document.body.style.overflow = "";
 
   // Wait for menu state to update
+  if(currentPage !== "home"){
+    setPendingSection(id);
+    setCurrentPage("home");
+    return;
+  }
   requestAnimationFrame(() => {
     document.getElementById(id)?.scrollIntoView({
       behavior: "smooth",
@@ -143,6 +148,21 @@ function Navbar({ currentPage, setCurrentPage }) {
     });
   });
 };
+
+useEffect(() => {
+    if (currentPage !== "home") return;
+
+    if (pendingSection) {
+        requestAnimationFrame(() => {
+            document.getElementById(pendingSection)?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+            });
+        });
+
+        setPendingSection(null);
+    }
+}, [currentPage, pendingSection]);
 
 
   // 3. Handle Contact page navigation
@@ -271,7 +291,7 @@ function Navbar({ currentPage, setCurrentPage }) {
               href={navitem.href}
               className={`nav-item ${isActive ? "active" : ""}`}
               aria-current={isActive ? "location" : undefined}
-              onClick={() => handleNavigation(navitem.id)}
+              onClick={(event) => handleNavigation(event , navitem.id)}
             >
               <Icon
                 className="lucide-shadow"
@@ -311,7 +331,7 @@ function Navbar({ currentPage, setCurrentPage }) {
                 href={navitem.href}
                 className={`mobile-nav-item ${isActive ? "active" : ""}`}
                 aria-current={isActive ? "location" : undefined}
-                onClick={() => handleNavigation(navitem.id)}
+                onClick={(event) => handleNavigation(event, navitem.id)}
               >
                 <Icon
                   size={23}

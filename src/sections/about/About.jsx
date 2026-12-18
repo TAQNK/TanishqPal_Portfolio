@@ -1,3 +1,5 @@
+import PolaroidCard from "../../components/polaroidCard/PolaroidCard"
+import ScrollTexts from "../../components/scrollTexts/ScrollTexts"
 import TextDrawBox from "../../components/text_draw_box/TextDrawBox"
 import "./About.css"
 const About = ({user}) => {
@@ -8,12 +10,10 @@ const About = ({user}) => {
         {user.summary}
       </p>
       <div className="about-img-container">
-        <div className="about-img"></div>
-        <div className="about-img"></div>
+        <PolaroidCard image={user.images[0]}/>
+        <PolaroidCard image={user.images[1]} text={"Me here only"}/>
       </div>
-      <div className="about-scroll-skills">
-        {/* logic of scrolling animations of skills */}
-      </div>
+      <ScrollTexts user={user}/>
     </div>
   )
 }
