@@ -8,7 +8,7 @@ const Projects = ({projects}) => {
       <div className="project-header">
         <div>explore my work</div>
         <h1 className="title">Featured works</h1>
-          <div className="text-slip">A few products which i built and many more comming soon.</div>
+          <div className="text-slip">A few products which i built and many more coming soon.</div>
       </div>
 
       <div className="projects-section">
