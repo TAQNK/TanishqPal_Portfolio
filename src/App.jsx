@@ -112,7 +112,7 @@ const user = {
       ],
       description:
         "A full-stack IPL analytics dashboard displaying team statistics, match history, and wins and losses.",
-      gitLink: "https://github.com/TAQNK/IPL_dashboard",
+      gitLink: "https://github.com/TAQNK/Ipl-Dashboard",
       dated: "Dec 20, 2026",
       image: "/project4.jpg",
     },
